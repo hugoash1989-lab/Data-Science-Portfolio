@@ -1,0 +1,38 @@
+
+!pip install sktime
+!pip install skforecast
+!pip install pmdarima
+!pip install pandas openpyxl
+
+
+
+import warnings ; warnings.warn = lambda *args,**kwargs: None
+
+
+
+import sklearn
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from dateutil.parser import parse
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+from matplotlib.dates import DateFormatter
+import seaborn as sns
+plt.rcParams.update({'figure.figsize': (10, 7), 'figure.dpi': 120}) # set figure sizes
+import matplotlib.ticker as mtick
+plt.style.use('fivethirtyeight')
+
+
+
+def mape(actual, pred):
+    actual, pred = np.array(actual), np.array(pred)
+    return np.mean(np.abs((actual - pred) / actual)) * 100
+
+
+
+
+
